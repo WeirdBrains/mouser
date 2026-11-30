@@ -5,11 +5,23 @@ adds a dated entry here, newest first, in the same push. Longer background is in
 [docs/HANDOVER.md](docs/HANDOVER.md) and the
 [Weirdnet integration plan](docs/weirdnet-integration-plan.md).
 
+## 2026-11-30: Apple Silicon only on macOS; Homebrew files from shell
+
+**What changed:** Intel Mac builds are dropped (Michael, 2026-11-30). The Release workflow no longer builds `x86_64-apple-darwin`. `Formula/mouser.rb` and `Casks/mouser.rb` carry only the aarch64 url and sha256 with `depends_on arch: :arm64`; Homebrew handles an Apple-Silicon-only formula and cask, so Homebrew distribution stays. `scripts/packaging.py` and `scripts/test-packaging.py` are replaced by `scripts/packaging.sh` (brew/check, same refusals) and `scripts/test-packaging.sh`. CI's local-tap check fetches the one architecture.
+
+**Checks:** `bash scripts/test-packaging.sh` 8/8 (ruby -c on the written files). Against the old packaging.py on the same stub assets, the aarch64 url and sha256 in formula and cask are identical, and the printed `cask arm`/`formula arm` lines match. `scripts/packaging.sh check` passes on the committed 1.7.0 files (aarch64 hashes kept).
+
+**Not tested:** `brew fetch`/`brew install` on macOS (CI does it), a real release.
+
+**Left:** the Intel tarball/dmg of 1.7.0 and older stay on their GitHub releases. Plugins (`plugins.lock`) still list x86_64-apple-darwin assets; they are separate repos.
+
+**Next:** CI on the pushed branch.
+
 ## 2026-11-29: release with the Rust weirdnet-release (helpers 0.5.0)
 
 **What changed:** Releases now go through the Rust `weirdnet-release` from weirdnet-project-helpers 0.5.0. The crate source is vendored in `scripts/weirdnet-release/` with `weirdnet-vendor` and run with `scripts/weirdnet-release/run`. The Python `scripts/weirdnet_release.py` is gone, and `release.toml` pins `helpers = "0.5.0"`. Docs, comments and any CI now name the new command. release.toml lists macOS as aarch64 only, because weirdnet-release 0.4+ rejects x86_64 macOS. The Release workflow still builds x86_64-apple-darwin for the Homebrew on_intel blocks, and a comment says so. The CI packaging job (Ubuntu and macOS) and the Release publish job now set up Rust.
 
-**Checks:** Before and after, run offline on the branch (no hooks, no crates.io): `validate` was differs (see below) (exit 0) and `--dry-run` was identical (exit 0) against the old Python script. `weirdnet-vendor --check` passes. `cargo metadata` shows the same workspace members, and Cargo.lock is untouched. The validate differences: macOS is listed as aarch64 only (the release.toml change above), and helpers 0.4.1 notes freebsd and openbsd as not listed. `taur-check 1.7.0` passes, and `taur-srcinfo` regenerates the committed .SRCINFO byte for byte. Michael decides whether Intel Mac builds stay.
+**Checks:** Before and after, run offline on the branch (no hooks, no crates.io): `validate` differed (see below) (exit 0) and `--dry-run` was identical (exit 0) against the old Python script. `weirdnet-vendor --check` passes. `cargo metadata` shows the same workspace members, and Cargo.lock is untouched. The validate differences: macOS is listed as aarch64 only (the release.toml change above), and helpers 0.4.1 notes freebsd and openbsd as not listed. `taur-check 1.7.0` passes, and `taur-srcinfo` regenerates the committed .SRCINFO byte for byte. Michael decides whether Intel Mac builds stay.
 
 **Not tested:** CI on GitHub (not pushed yet), a real release.
 

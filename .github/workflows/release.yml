@@ -21,8 +21,6 @@ jobs:
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
           - os: macos-latest
-            target: x86_64-apple-darwin
-          - os: macos-latest
             target: aarch64-apple-darwin
           - os: windows-latest
             target: x86_64-pc-windows-msvc
@@ -445,8 +443,8 @@ jobs:
           git checkout -B main origin/main
           # Every architecture's sha256 from the built files, checked against
           # their .sha256; exits non-zero (nothing written) if one is missing.
-          python3 scripts/packaging.py brew "${VER}" --assets dist
-          python3 scripts/packaging.py check
+          scripts/packaging.sh brew "${VER}" --assets dist
+          scripts/packaging.sh check
           git config user.email "cursoragent@cursor.com"
           git config user.name "Cursor Agent"
           # AUR-ready mouser-bin PKGBUILD + .SRCINFO with the published checksums.
