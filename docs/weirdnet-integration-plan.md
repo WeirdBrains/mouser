@@ -74,7 +74,7 @@ Morph pins `weirdnet-keys =0.1.0`, `weirdnet-net =0.7.0`, `weirdnet-sync =0.4.0`
 | `filesync.rs`, `fetch.rs`, `remote.rs` | | Keep | Candidates for a future chunked-transfer crate (G7). |
 | `plugins.rs`, `install.rs` | weirdnet-ext 0.1.0 | Separate plan | Would change the plugin protocol, so it's a major-version project. |
 | Window creation `mouser-render/src/lib.rs:539` | new shared crate + Morph `chrome.rs` | Upstream, then adopt | Phases 6 and 7. |
-| `scripts/weirdnet_release.py` | project-helpers 0.3.2 | Re-vendor | Needed for `[[requires]]` pins. |
+| `scripts/weirdnet-release/` (was `scripts/weirdnet_release.py`) | project-helpers 0.5.0 | Done (re-vendored, Rust) | Needed for `[[requires]]` pins. |
 
 ## Phases
 

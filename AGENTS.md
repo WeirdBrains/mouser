@@ -55,7 +55,7 @@ the collective release rules:
   `Formula/mouser.rb`, `Casks/mouser.rb`, and `packaging/arch/mouser-bin/`.
 - TAUR is required and is not in the workflow. After that commit is on `main`,
   on a machine with `taurctl` signed in: `git pull`, then
-  `python3 scripts/weirdnet_release.py taur X.Y.Z` (org WeirdBrains, package
+  `scripts/weirdnet-release/run taur X.Y.Z` (org WeirdBrains, package
   `mouser-bin`). A release is not finished until that has run.
 - Gaps, as the repo stands: minisign is set (`OFFICIAL_KEY`); macOS and Windows
   certificate secrets are not, so those builds stay unsigned. `-full` offline

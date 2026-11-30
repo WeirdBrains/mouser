@@ -5,6 +5,18 @@ adds a dated entry here, newest first, in the same push. Longer background is in
 [docs/HANDOVER.md](docs/HANDOVER.md) and the
 [Weirdnet integration plan](docs/weirdnet-integration-plan.md).
 
+## 2026-11-29: release with the Rust weirdnet-release (helpers 0.5.0)
+
+**What changed:** Releases now go through the Rust `weirdnet-release` from weirdnet-project-helpers 0.5.0. The crate source is vendored in `scripts/weirdnet-release/` with `weirdnet-vendor` and run with `scripts/weirdnet-release/run`. The Python `scripts/weirdnet_release.py` is gone, and `release.toml` pins `helpers = "0.5.0"`. Docs, comments and any CI now name the new command. release.toml lists macOS as aarch64 only, because weirdnet-release 0.4+ rejects x86_64 macOS. The Release workflow still builds x86_64-apple-darwin for the Homebrew on_intel blocks, and a comment says so. The CI packaging job (Ubuntu and macOS) and the Release publish job now set up Rust.
+
+**Checks:** Before and after, run offline on the branch (no hooks, no crates.io): `validate` was differs (see below) (exit 0) and `--dry-run` was identical (exit 0) against the old Python script. `weirdnet-vendor --check` passes. `cargo metadata` shows the same workspace members, and Cargo.lock is untouched. The validate differences: macOS is listed as aarch64 only (the release.toml change above), and helpers 0.4.1 notes freebsd and openbsd as not listed. `taur-check 1.7.0` passes, and `taur-srcinfo` regenerates the committed .SRCINFO byte for byte. Michael decides whether Intel Mac builds stay.
+
+**Not tested:** CI on GitHub (not pushed yet), a real release.
+
+**Left:** nothing for the release tool.
+
+**Next:** push when Michael approves.
+
 ## 2026-11-20: Weirdnet plan Phase 2, MCP server core on weirdnet-mcp
 
 Author: m3talsmith. Commit: [`8d74fa0`](https://github.com/WeirdBrains/mouser/commit/8d74fa0).

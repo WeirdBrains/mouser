@@ -1,12 +1,12 @@
-# Mouser release config for weirdnet-project-helpers (scripts/weirdnet_release.py).
-helpers = "0.3.2"
+# Mouser release config for weirdnet-project-helpers (scripts/weirdnet-release/run).
+helpers = "0.5.0"
 project = "mouser"
 require_message = true          # the message is the changelog bullet and the commit body
 ignore_untracked = true         # Cargo.lock is gitignored; untracked scratch files don't block a release
 next = [
   "the v* tag starts the Release workflow; it pushes a `packaging:` commit (Homebrew, mouser-bin PKGBUILD)",
-  "then (required): git pull && python3 scripts/weirdnet_release.py taur {version} --dry-run, then without --dry-run",
-  "python3 scripts/weirdnet_release.py assets {version}   # every platform file is on the release",
+  "then (required): git pull && scripts/weirdnet-release/run taur {version} --dry-run, then without --dry-run",
+  "scripts/weirdnet-release/run assets {version}   # every platform file is on the release",
 ]
 
 [[files]]                       # [workspace.package] version, members on the workspace version,
@@ -71,7 +71,9 @@ assets = ["mouser-x86_64-unknown-linux-gnu.tar.gz", "mouser_{version}_amd64.deb"
 
 [[platforms]]
 os = "macos"
-arch = ["x86_64", "aarch64"]
+# weirdnet-release 0.4+ supports Apple Silicon only, so only aarch64 is listed. The Release workflow
+# still builds x86_64-apple-darwin for the Homebrew on_intel blocks; that is not checked here.
+arch = ["aarch64"]
 formats = ["tar.gz", "dmg", "app", "brew-formula", "brew-cask"]
 channels = ["github", "homebrew"]
 assets = ["mouser-*-apple-darwin.tar.gz", "*.dmg"]
